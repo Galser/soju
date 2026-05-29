@@ -3,7 +3,7 @@
 Breakdown. flow of the SEV-0 incident, with marked delays and handovers
 Anonimized.  Code bloack contains mermaid diagram.
 
-Example of rendering ![the full size colourful picture render of the mermaid code below](soju-01.png) 
+Example of rendering ![the full size colourful picture render of the mermaid code below](soju-02.png) 
 
 
 ```mermaid
@@ -13,14 +13,11 @@ sequenceDiagram
     participant EM1 as EM1 (Shift 1)
     participant EM2 as EM2 (Shift 2)
     participant EM3 as EM3 (Shift 3)
+    participant EM4 as EM4 (Shift 4)
     participant Backline
     participant Eng as Engineering
     participant AWS
     participant Slack as Incident Channel
-
-    Note right of Customer: EM1 / EM2 / EM3 = Escalation Managers by shift (blameless abstraction)
-    Note right of Customer: ⚠️ = Delay or process inefficiency
-    Note right of Customer: 🔄 = Handoff between shifts
 
 
     Customer->>TSE: Reports outage
@@ -31,7 +28,7 @@ sequenceDiagram
 
     Backline->>Slack: Assist troubleshooting
 
-    Note right of EM1: ⚠️ Delay #1:<br/>Paging confusion<br/>(ownership unclear)
+    Note right of EM1: ⚠️ Delay 
 
     EM1->>Eng: Attempt to page Engineering (delayed)
     Eng-->>Slack: Late engagement
@@ -39,38 +36,26 @@ sequenceDiagram
     Customer->>EM1: Requests Engineering presence
 
     Note over EM1,EM2: 🔄 Shift handover (US → APJ)
-
-    EM1->>EM2: Handover context
-    EM2->>Slack: Continue coordination
-    TSE->>Slack: Continue troubleshooting
-
-    EM2->>Eng: Re-page / follow-up ⚠️
-    Eng-->>Slack: Intermittent participation
-
-    AWS->>TSE: Infra investigation (latency)
-    TSE->>Slack: Share AWS findings
-
-    Backline->>Slack: Replication success ✅
-
-    Note right of Eng: ⚠️ Delay #2:<br/>No consistent Eng owner<br/>Multiple participants
-
-    Note over EM2,EM3: 🔄 Shift handover (APJ → EMEA/NA)
-
-    EM2->>EM3: Handover context
-    EM3->>Slack: Continue coordination
-
-    Customer->>EM3: Continued pressure for resolution
-    EM3->>Eng: Escalate again ⚠️
-
-    Eng->>Slack: Deeper analysis (DB locks + Sentinel)
-
-    Note right of Eng: ⚠️ Delay #3:<br/>Early signals not prioritized
-
-    Eng->>TSE: Recommend workaround (remove Sentinel)
-    TSE->>Customer: Apply workaround
-
-    Customer->>TSE: Confirm recovery ✅
-
-    EM3->>Slack: Declare stabilization
-    EM3->>Customer: Communicate resolution
+      EM1->>EM2: Handover contente
+      EM2->>Slack: Continue coordinati
+      TSE->>Slack: Continue troubleshooti
+    Note over EM3,EM4: 🔄 Shift handover (IND --> EMEA)
+      EM3->>Eng: Re-page / follow-up 
+      Eng-->>Slack: Intermittent participati
+      AWS->>TSE: Infra investigation (latenc)
+      TSE->>Slack: Share AWS findin
+      Backline->>Slack: Replication success
+      Note right of Eng: ⚠️ Delay
+      Note over EM2,EM4: 🔄 Shift handover (APJ → EMEA)
+        EM2->>EM4: Handover con
+        EM4->>Slack: Continue coordina
+        Customer->>EM4: Continued pressure for resolu
+        EM4->>Eng: Escalate agai
+        Eng->>Slack: Deeper analysis (DB locks + Senti)
+        Note right of Eng: ⚠️ Delay
+        Eng->>TSE: Recommend workaround (remove Senti)
+        TSE->>Customer: Apply workar
+        Customer->>TSE: Confirm recove
+        EM4->>Slack: Declare stabiliza
+        EM4->>Customer: Communicate resolu
 ```
